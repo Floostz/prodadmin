@@ -1,0 +1,353 @@
+/* LoginPage.module.css — Industrial Dark 2-column */
+.page {
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ── LEFT VISUAL ─────────────────────────────────── */
+.visual {
+  position: relative;
+  background: #07090e;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* Grid dot pattern */
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(245,166,35,0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  animation: fadeIn 2s ease both;
+}
+
+/* Animated amber scan line */
+.scanLine {
+  position: absolute;
+  left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(245,166,35,0.04) 40%,
+    rgba(245,166,35,0.08) 50%,
+    rgba(245,166,35,0.04) 60%,
+    transparent 100%
+  );
+  animation: scanMove 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes scanMove {
+  from { top: -120px; }
+  to   { top: 100vh;  }
+}
+
+.illustration {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+.factorySvg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  animation: fadeUp 1.2s cubic-bezier(.22,1,.36,1) 0.3s both;
+}
+
+/* Brand content sits over the illustration */
+.brandOverlay {
+  position: relative;
+  z-index: 2;
+  padding: 40px 48px 48px;
+  animation: fadeUp 1s ease 0.6s both;
+}
+
+.brandBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid rgba(245,166,35,0.4);
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  letter-spacing: 2px;
+  color: var(--amber);
+  margin-bottom: 20px;
+}
+.brandBadge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:.4; transform:scale(.8); }
+}
+
+.brandTitle {
+  font-family: var(--font-display);
+  font-size: 6rem;
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: #e8eaf0;
+  margin-bottom: 16px;
+  text-shadow: 0 0 60px rgba(245,166,35,0.15);
+}
+.brandAccent { color: var(--amber); }
+
+.brandTagline {
+  font-size: 1rem;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 24px 0 0;
+}
+.statItem:first-child { padding-left: 0; }
+.statNum {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  color: var(--amber);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.statLabel {
+  font-size: .72rem;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: var(--font-mono);
+}
+.statDivider {
+  width: 1px;
+  height: 36px;
+  background: var(--border);
+  margin-right: 24px;
+  flex-shrink: 0;
+}
+
+/* ── RIGHT FORM PANEL ────────────────────────────── */
+.formPanel {
+  background: var(--bg-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  border-left: 1px solid var(--border);
+  position: relative;
+}
+
+/* Subtle amber corner accent */
+.formPanel::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle at top right, rgba(245,166,35,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.formPanel::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle at bottom left, rgba(245,166,35,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.formInner {
+  width: 100%;
+  max-width: 360px;
+  animation: fadeUp 0.8s cubic-bezier(.22,1,.36,1) 0.2s both;
+}
+
+.formTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.formLogo {
+  width: 48px; height: 48px;
+  border-radius: var(--r-sm);
+  background: var(--amber);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: #0d0f14;
+  flex-shrink: 0;
+  box-shadow: var(--glow-amber);
+}
+
+.formTitle {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  color: var(--text);
+  line-height: 1;
+}
+.formSub {
+  font-size: .82rem;
+  color: var(--text-3);
+  margin-top: 4px;
+}
+
+/* Form */
+.form { display: flex; flex-direction: column; gap: 20px; }
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+
+.label {
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-3);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px 12px 44px;
+  background: var(--bg-3);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  font-size: .9rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.input::placeholder { color: var(--text-3); }
+.input:focus {
+  border-color: var(--amber);
+  background: var(--bg-4);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.1);
+}
+
+.errorBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--red-dim);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: var(--r-sm);
+  color: var(--red);
+  font-size: .85rem;
+}
+
+.btn {
+  padding: 14px;
+  background: var(--amber);
+  color: #0d0f14;
+  border: none;
+  border-radius: var(--r-sm);
+  font-size: .95rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  letter-spacing: .3px;
+  transition: background .15s, transform .1s, box-shadow .2s;
+  box-shadow: 0 4px 16px rgba(245,166,35,0.25);
+  margin-top: 4px;
+}
+.btn:hover:not(:disabled) {
+  background: #fbb740;
+  box-shadow: 0 6px 24px rgba(245,166,35,0.4);
+  transform: translateY(-1px);
+}
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.btnLoading { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.btnArrow { display: inline-block; transition: transform .2s; }
+.btn:hover .btnArrow { transform: translateX(4px); }
+
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(13,15,20,0.3);
+  border-top-color: #0d0f14;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.hint {
+  margin-top: 24px;
+  font-size: .78rem;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.formFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+  font-size: .72rem;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+}
+.footerDot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--border-lt);
+}
+
+/* ── Responsive ───────────────────────────────────── */
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; }
+  .visual { min-height: 280px; }
+  .brandTitle { font-size: 4rem; }
+  .brandOverlay { padding: 24px 28px 28px; }
+  .formPanel { padding: 40px 24px; border-left: none; border-top: 1px solid var(--border); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

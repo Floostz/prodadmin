@@ -1,0 +1,23 @@
+{
+  "name": "production-admin-system",
+  "version": "1.0.0",
+  "description": "Production Admin Assistant System",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "solid-js": "^1.8.11",
+    "firebase": "^10.7.1",
+    "xlsx": "^0.18.5",
+    "xlsx-js-style": "^1.2.0",
+    "chart.js": "^4.4.1"
+  },
+  "devDependencies": {
+    "vite": "^5.0.10",
+    "vite-plugin-solid": "^2.8.2",
+    "typescript": "^5.3.3"
+  }
+}
