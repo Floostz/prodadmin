@@ -28,9 +28,7 @@ export default function LoginPage() {
       <div class={styles.visual}>
         {/* Geometric grid background */}
         <div class={styles.gridOverlay} />
-        {/* Animated scan line */}
-        <div class={styles.scanLine} />
-
+  
         {/* Factory SVG Illustration */}
         <div class={styles.illustration}>
           <svg viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg" class={styles.factorySvg}>
@@ -86,17 +84,32 @@ export default function LoginPage() {
             <rect x="145" y="115" width="28" height="7" rx="3.5" fill="#2a3045"/>
             <rect x="193" y="105" width="32" height="7" rx="3.5" fill="#2a3045"/>
 
-            {/* Smoke from chimneys */}
-            <ellipse cx="114" cy="85" rx="10" ry="14" fill="#2a3045" opacity="0.5"/>
-            <ellipse cx="120" cy="68" rx="8" ry="12" fill="#2a3045" opacity="0.35"/>
-            <ellipse cx="115" cy="54" rx="6" ry="9" fill="#2a3045" opacity="0.2"/>
+   {/* Smoke animations in <defs> — add inside your existing <defs> block */}
+<style>{`
+  @keyframes smokeRise {
+    0%   { transform: translateY(0px) scale(1);    opacity: 0.55; }
+    60%  { transform: translateY(-30px) scale(1.4); opacity: 0.3;  }
+    100% { transform: translateY(-60px) scale(1.9); opacity: 0;    }
+  }
+  .sm1 { animation: smokeRise 3s ease-out infinite; }
+  .sm2 { animation: smokeRise 3s ease-out infinite 1s; }
+  .sm3 { animation: smokeRise 3s ease-out infinite 2s; }
+`}</style>
 
-            <ellipse cx="159" cy="103" rx="8" ry="11" fill="#2a3045" opacity="0.45"/>
-            <ellipse cx="163" cy="88" rx="6" ry="9" fill="#2a3045" opacity="0.3"/>
+{/* Chimney 1 smoke (cx≈114) */}
+<ellipse class="sm1" cx="114" cy="92" rx="10" ry="12" fill="#2a3045" style="transform-origin: 114px 92px"/>
+<ellipse class="sm2" cx="114" cy="92" rx="8"  ry="10" fill="#2a3045" style="transform-origin: 114px 92px"/>
+<ellipse class="sm3" cx="114" cy="92" rx="6"  ry="8"  fill="#2a3045" style="transform-origin: 114px 92px"/>
 
-            <ellipse cx="209" cy="93" rx="9" ry="13" fill="#2a3045" opacity="0.5"/>
-            <ellipse cx="214" cy="76" rx="7" ry="10" fill="#2a3045" opacity="0.3"/>
+{/* Chimney 2 smoke (cx≈159) */}
+<ellipse class="sm1" cx="159" cy="110" rx="8"  ry="10" fill="#2a3045" style="transform-origin: 159px 110px"/>
+<ellipse class="sm2" cx="159" cy="110" rx="6"  ry="8"  fill="#2a3045" style="transform-origin: 159px 110px"/>
+<ellipse class="sm3" cx="159" cy="110" rx="5"  ry="7"  fill="#2a3045" style="transform-origin: 159px 110px"/>
 
+{/* Chimney 3 smoke (cx≈209) */}
+<ellipse class="sm1" cx="209" cy="100" rx="9"  ry="11" fill="#2a3045" style="transform-origin: 209px 100px"/>
+<ellipse class="sm2" cx="209" cy="100" rx="7"  ry="9"  fill="#2a3045" style="transform-origin: 209px 100px"/>
+<ellipse class="sm3" cx="209" cy="100" rx="5"  ry="7"  fill="#2a3045" style="transform-origin: 209px 100px"/>
             {/* Side building */}
             <rect x="270" y="190" width="130" height="102" fill="url(#buildingGrad)" rx="2"/>
             <rect x="270" y="188" width="130" height="4" fill="#f5a623" opacity="0.4"/>

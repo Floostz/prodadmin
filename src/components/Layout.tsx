@@ -14,6 +14,7 @@ const NAV: { id: Page; icon: string; label: string; badge?: string }[] = [
   { id: "dashboard", icon: "◈", label: "Dashboard" },
   { id: "input",     icon: "⊕", label: "Quick Input", badge: "FAST" },
   { id: "upload",    icon: "⊞", label: "Excel Upload" },
+  
 ];
 
 export default function Layout(props: Props) {
